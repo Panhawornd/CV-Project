@@ -46,9 +46,34 @@ The CRNN notebook uses 64-pixel lines for its initial model. It loads the saved 
 
 The best checkpoint is selected using greedy validation CER. Final CRNN validation and test predictions use prefix beam decoding with width 10 and top 20. The fine-tuned weights are saved to `outputs/crnn-checkpoints/crnn_ctc_best.pt`; the initial weights are saved to `outputs/crnn-checkpoints/crnn_ctc_initial_best.pt`.
 
-## Validation results
+## CER results
 
-The selected 80-pixel setup reached 20.28% validation CER with greedy decoding and 20.12% with prefix beam decoding. These are validation scores, not test scores. CER uses NFC-normalized Unicode code points. The evaluator also reports whitespace-token WER, exact-line accuracy, and CER by script label.
+These scores are from the saved notebook run. The CRNN checkpoint is selected by greedy validation CER; the final CRNN predictions use prefix beam decoding. CER uses NFC-normalized Unicode code points.
+
+The CRNN notebook's introductory text also lists 20.28% greedy and 20.12% beam CER. Those figures do not match the saved history and metric files for the run below, which report 19.06% and 18.90%, respectively.
+
+| Split | Model | Decoder | CER |
+| --- | --- | --- | ---: |
+| Validation | Netra-OCR | Default | 51.75% |
+| Validation | CRNN initial, 64 px | Greedy | 25.19% |
+| Validation | CRNN fine-tuned, 80 px | Best greedy checkpoint, epoch 39 | 19.06% |
+| Validation | CRNN fine-tuned, 80 px | Prefix beam, width 10, top 20 | 18.90% |
+| Test | Netra-OCR | Default | 50.92% |
+| Test | CRNN fine-tuned, 80 px | Prefix beam, width 10, top 20 | 23.66% |
+
+The test scores are reported separately and were not used to select the model. The evaluator also reports whitespace-token WER and exact-line accuracy.
+
+### CER by script
+
+| Split | Model and decoder | Khmer | Latin | Mixed | Other |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Validation | Netra-OCR, default | 51.76% | — | — | 44.44% |
+| Validation | CRNN initial, greedy | 25.11% | — | — | 77.78% |
+| Validation | CRNN fine-tuned, prefix beam | 18.85% | — | — | 55.56% |
+| Test | Netra-OCR, default | 50.81% | — | 62.86% | — |
+| Test | CRNN fine-tuned, prefix beam | 23.67% | — | 22.86% | — |
+
+An em dash means that split has no lines with that script label.
 
 ## Saved files
 
