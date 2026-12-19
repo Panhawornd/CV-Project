@@ -1,39 +1,34 @@
 # Khmer handwritten OCR
 
-This project compares two approaches to handwritten Khmer OCR:
+This project compares two ways to recognize handwritten Khmer lines. Netra-OCR is used zero-shot: it was trained on printed Khmer and is not fine-tuned here. The CRNN is trained on the handwritten training split, starting from random weights. Validation and test writers are held out from training.
 
-- **Netra-OCR:** run zero-shot on handwritten lines, after training on printed Khmer.
-- **CRNN:** trained from random initialization on handwritten Khmer line images.
-
-The data is split by writer, so validation and test images come from writers held out from training.
-
-## Project structure
+## Project files
 
 ```text
 Project/
-|-- data/raw/khmer_hw_ocr_v1.0_gold/   Original dataset and split manifests
+|-- data/raw/khmer_hw_ocr_v1.0_gold/   Course dataset and split manifests
 |-- notebooks/
-|   |-- netra_baseline.ipynb           Netra zero-shot baseline
-|   `-- crnn_ctc.ipynb                 Model, decoder, training, and comparison
+|   |-- netra_baseline.ipynb           Netra-OCR baseline
+|   `-- crnn_ctc.ipynb                 CRNN training and comparison
 |-- src/khmer_ocr/
-|   |-- __init__.py                    Package marker
+|   |-- __init__.py
 |   `-- metrics.py                     Unicode normalization and evaluation
 |-- outputs/
-|   |-- crnn-checkpoints/              Initial and fine-tuned CRNN weights
-|   |-- crnn-figures/                  Saved training and validation graphs
-|   |-- crnn-predictions/              CRNN metrics, histories, and predictions
-|   `-- predictions/                   Netra validation and test predictions
+|   |-- crnn-checkpoints/              Initial and fine-tuned weights
+|   |-- crnn-figures/                  Training and validation graphs
+|   |-- crnn-predictions/              CRNN predictions, metrics, and histories
+|   `-- predictions/                   Netra predictions
 |-- requirements-ocr.txt
 `-- README.md
 ```
 
-> **Dataset use:** This dataset is for this course only. Do not upload or redistribute it.
+The dataset is for this course only. Do not upload or redistribute it.
 
-## Set up the environment
+## Set up
 
-Netra-OCR 1.4 requires Pillow below version 11. Use Python 3.12 and the project environment at `Project\.venv`.
+Use Python 3.12. Netra-OCR requires Pillow below version 11, and the requirements install the CUDA 12.6 PyTorch build used for this project. The CRNN notebook uses CUDA when available and falls back to CPU.
 
-From `D:\CV-Lab`, create the environment and install the dependencies:
+From `D:\CV-Lab`, create the project environment and install the dependencies:
 
 ```powershell
 $python312 = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
@@ -42,38 +37,25 @@ $python312 = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
 .\Project\.venv\Scripts\python.exe -m pip install -r .\Project\requirements-ocr.txt
 ```
 
-The requirements install the CUDA 12.6 PyTorch build used by this machine. The CRNN notebook selects CUDA when available and otherwise uses CPU.
-
 ## Run the notebooks
 
-1. Run [`notebooks/netra_baseline.ipynb`](notebooks/netra_baseline.ipynb) to create Netra's zero-shot validation predictions.
-2. Run [`notebooks/crnn_ctc.ipynb`](notebooks/crnn_ctc.ipynb) to train and evaluate the CRNN.
+1. Run [`notebooks/netra_baseline.ipynb`](notebooks/netra_baseline.ipynb) to create Netra's validation predictions.
+2. Run [`notebooks/crnn_ctc.ipynb`](notebooks/crnn_ctc.ipynb) to train and compare the CRNN.
 
-### CRNN training and decoding
+The CRNN notebook uses 64-pixel lines for its initial model. It loads the saved checkpoint when both the checkpoint and its training history are present; otherwise, it trains the initial model from random weights. It then fine-tunes on 80-pixel lines with mild training-only augmentation. Set `TRAIN_INITIAL_MODEL = True` in the setup cell to train the initial model again.
 
-The CRNN notebook loads the saved 64-pixel initial checkpoint when both the checkpoint and its training history are present. If either is missing, it trains the initial model with randomly initialized weights and records its history. It then fine-tunes using 80-pixel lines with mild augmentation.
+The best checkpoint is selected using greedy validation CER. Final CRNN validation and test predictions use prefix beam decoding with width 10 and top 20. The fine-tuned weights are saved to `outputs/crnn-checkpoints/crnn_ctc_best.pt`; the initial weights are saved to `outputs/crnn-checkpoints/crnn_ctc_initial_best.pt`.
 
-Set `TRAIN_INITIAL_MODEL = True` in the notebook to train the initial CRNN with randomly initialized weights.
+## Validation results
 
-The final validation and test predictions use the selected prefix beam decoder (width 10, top 20). Epoch checkpoint selection uses greedy validation CER.
+The selected 80-pixel setup reached 20.28% validation CER with greedy decoding and 20.12% with prefix beam decoding. These are validation scores, not test scores. CER uses NFC-normalized Unicode code points. The evaluator also reports whitespace-token WER, exact-line accuracy, and CER by script label.
 
-The final fine-tuned weights are saved to `outputs/crnn-checkpoints/crnn_ctc_best.pt`. The preserved initial weights are at `outputs/crnn-checkpoints/crnn_ctc_initial_best.pt`.
+## Saved files
 
-### Validation results
+Netra's validation and test predictions are saved under `outputs/predictions/` as `netra_val_predictions.csv` and `netra_test_predictions.csv`.
 
-The selected 80-pixel setup with mild augmentation reached:
+The CRNN notebook saves its predictions, training histories, and validation metrics under `outputs/crnn-predictions/`. Validation metrics are written as JSON and CSV. Training and comparison graphs are saved under `outputs/crnn-figures/`. When the test cell runs, it also writes `crnn_test_predictions.csv` and `crnn_test_metrics.json`.
 
-- **20.28% validation CER** with greedy decoding
-- **20.12% validation CER** with prefix beam decoding
+## Test evaluation
 
-These are validation results, not final test scores. CER uses NFC-normalized Unicode code points. The evaluator also reports whitespace-token WER, exact-line accuracy, and CER by script label.
-
-## Outputs
-
-After running the CRNN notebook, it saves initial and fine-tuning epoch histories, validation metrics in JSON and CSV, and comparison graphs under `outputs/crnn-figures/`. If the final test cell is enabled, it also saves the test metric summaries.
-
-Netra predictions are saved under `outputs/predictions/`. CRNN predictions and metric records are kept separately under `outputs/crnn-predictions/`.
-
-## Test comparison
-
-The final test comparison is controlled by `RUN_FINAL_TEST` in both notebooks. Keep it disabled during model and decoder selection; do not use test scores to tune the model.
+Both notebooks currently have `RUN_FINAL_TEST = True`, so running their final cells evaluates the test split. Set it to `False` while choosing models or decoders, then switch it back to `True` for the final comparison. Do not use test scores to guide model changes.
