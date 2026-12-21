@@ -1,0 +1,9 @@
+# TrOCR notebook. Versions used on Kaggle (Tesla T4); torch is already installed there.
+torch>=2.5
+transformers==5.27.1
+datasets
+accelerate
+sentencepiece
+pandas
+Pillow
+matplotlib>=3.10
