@@ -1,0 +1,128 @@
+{
+  "split": "test",
+  "normalization": "Unicode NFC; code-point CER",
+  "results": [
+    {
+      "model": "Netra zero-shot",
+      "decoder": "Netra default",
+      "metrics": {
+        "lines": 217,
+        "edit_distance": 3663,
+        "reference_codepoints": 7193,
+        "word_edit_distance": 809,
+        "reference_words": 519,
+        "exact_lines": 3,
+        "cer": 0.5092450994021965,
+        "wer": 1.558766859344894,
+        "exact_line_accuracy": 0.013824884792626729,
+        "by_script": {
+          "khmer": {
+            "lines": 215,
+            "edit_distance": 3619,
+            "reference_codepoints": 7123,
+            "word_edit_distance": 792,
+            "reference_words": 512,
+            "exact_lines": 3,
+            "cer": 0.508072441387056,
+            "wer": 1.546875,
+            "exact_line_accuracy": 0.013953488372093023
+          },
+          "latin": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "mixed": {
+            "lines": 2,
+            "edit_distance": 44,
+            "reference_codepoints": 70,
+            "word_edit_distance": 17,
+            "reference_words": 7,
+            "exact_lines": 0,
+            "cer": 0.6285714285714286,
+            "wer": 2.4285714285714284,
+            "exact_line_accuracy": 0.0
+          },
+          "other": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          }
+        }
+      }
+    },
+    {
+      "model": "CNN fine-tuned",
+      "decoder": "CTC prefix beam (width 10, top 20)",
+      "metrics": {
+        "lines": 217,
+        "edit_distance": 1440,
+        "reference_codepoints": 7193,
+        "word_edit_distance": 451,
+        "reference_words": 519,
+        "exact_lines": 14,
+        "cer": 0.20019463367162518,
+        "wer": 0.8689788053949904,
+        "exact_line_accuracy": 0.06451612903225806,
+        "by_script": {
+          "khmer": {
+            "lines": 215,
+            "edit_distance": 1426,
+            "reference_codepoints": 7123,
+            "word_edit_distance": 443,
+            "reference_words": 512,
+            "exact_lines": 14,
+            "cer": 0.20019654639898918,
+            "wer": 0.865234375,
+            "exact_line_accuracy": 0.06511627906976744
+          },
+          "latin": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "mixed": {
+            "lines": 2,
+            "edit_distance": 14,
+            "reference_codepoints": 70,
+            "word_edit_distance": 8,
+            "reference_words": 7,
+            "exact_lines": 0,
+            "cer": 0.2,
+            "wer": 1.1428571428571428,
+            "exact_line_accuracy": 0.0
+          },
+          "other": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          }
+        }
+      }
+    }
+  ]
+}

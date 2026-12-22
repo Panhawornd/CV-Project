@@ -1,0 +1,206 @@
+{
+  "split": "validation",
+  "normalization": "Unicode NFC; code-point CER",
+  "results": [
+    {
+      "model": "Netra zero-shot",
+      "decoder": "Netra default",
+      "image_height": null,
+      "training": null,
+      "best_epoch": null,
+      "metrics": {
+        "lines": 194,
+        "edit_distance": 3308,
+        "reference_codepoints": 6392,
+        "word_edit_distance": 826,
+        "reference_words": 504,
+        "exact_lines": 0,
+        "cer": 0.5175219023779725,
+        "wer": 1.6388888888888888,
+        "exact_line_accuracy": 0.0,
+        "by_script": {
+          "khmer": {
+            "lines": 193,
+            "edit_distance": 3304,
+            "reference_codepoints": 6383,
+            "word_edit_distance": 822,
+            "reference_words": 503,
+            "exact_lines": 0,
+            "cer": 0.5176249412501959,
+            "wer": 1.6341948310139165,
+            "exact_line_accuracy": 0.0
+          },
+          "latin": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "mixed": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "other": {
+            "lines": 1,
+            "edit_distance": 4,
+            "reference_codepoints": 9,
+            "word_edit_distance": 4,
+            "reference_words": 1,
+            "exact_lines": 0,
+            "cer": 0.4444444444444444,
+            "wer": 4.0,
+            "exact_line_accuracy": 0.0
+          }
+        }
+      }
+    },
+    {
+      "model": "CNN initial",
+      "decoder": "greedy",
+      "image_height": 64,
+      "training": {
+        "augmentation": false,
+        "seed": 42
+      },
+      "best_epoch": 26,
+      "metrics": {
+        "lines": 194,
+        "edit_distance": 1562,
+        "reference_codepoints": 6392,
+        "word_edit_distance": 458,
+        "reference_words": 504,
+        "exact_lines": 4,
+        "cer": 0.24436795994993743,
+        "wer": 0.9087301587301587,
+        "exact_line_accuracy": 0.020618556701030927,
+        "by_script": {
+          "khmer": {
+            "lines": 193,
+            "edit_distance": 1555,
+            "reference_codepoints": 6383,
+            "word_edit_distance": 455,
+            "reference_words": 503,
+            "exact_lines": 4,
+            "cer": 0.24361585461381796,
+            "wer": 0.904572564612326,
+            "exact_line_accuracy": 0.02072538860103627
+          },
+          "latin": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "mixed": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "other": {
+            "lines": 1,
+            "edit_distance": 7,
+            "reference_codepoints": 9,
+            "word_edit_distance": 3,
+            "reference_words": 1,
+            "exact_lines": 0,
+            "cer": 0.7777777777777778,
+            "wer": 3.0,
+            "exact_line_accuracy": 0.0
+          }
+        }
+      }
+    },
+    {
+      "model": "CNN fine-tuned",
+      "decoder": "CTC prefix beam (width 10, top 20)",
+      "image_height": 80,
+      "training": {
+        "augmentation": true,
+        "seed": 42,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.01
+      },
+      "best_epoch": 26,
+      "metrics": {
+        "lines": 194,
+        "edit_distance": 1107,
+        "reference_codepoints": 6392,
+        "word_edit_distance": 387,
+        "reference_words": 504,
+        "exact_lines": 11,
+        "cer": 0.17318523153942428,
+        "wer": 0.7678571428571429,
+        "exact_line_accuracy": 0.05670103092783505,
+        "by_script": {
+          "khmer": {
+            "lines": 193,
+            "edit_distance": 1104,
+            "reference_codepoints": 6383,
+            "word_edit_distance": 385,
+            "reference_words": 503,
+            "exact_lines": 11,
+            "cer": 0.17295942346858845,
+            "wer": 0.7654075546719682,
+            "exact_line_accuracy": 0.05699481865284974
+          },
+          "latin": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "mixed": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "other": {
+            "lines": 1,
+            "edit_distance": 3,
+            "reference_codepoints": 9,
+            "word_edit_distance": 2,
+            "reference_words": 1,
+            "exact_lines": 0,
+            "cer": 0.3333333333333333,
+            "wer": 2.0,
+            "exact_line_accuracy": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

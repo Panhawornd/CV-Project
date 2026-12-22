@@ -1,0 +1,212 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.7073759934795436,
+    "val_cer": 0.24249061326658322,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.4774726569949098,
+    "val_cer": 0.2363892365456821,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.4032972460214178,
+    "val_cer": 0.2193366708385482,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.33913136514561687,
+    "val_cer": 0.21386107634543178,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.30134770689319024,
+    "val_cer": 0.20807259073842302,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.27567923628720475,
+    "val_cer": 0.2055694618272841,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.2466183986829881,
+    "val_cer": 0.20306633291614518,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.23143168301576406,
+    "val_cer": 0.19586983729662077,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.21355539130334236,
+    "val_cer": 0.19618272841051315,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.19230604924224504,
+    "val_cer": 0.18710888610763454,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.18022176892084268,
+    "val_cer": 0.19117647058823528,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.1677229680973499,
+    "val_cer": 0.19086357947434293,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.15541500735342206,
+    "val_cer": 0.19133291614518147,
+    "learning_rate": 0.0002
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.14270258081418957,
+    "val_cer": 0.19336670838548184,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.12868380086005327,
+    "val_cer": 0.18789111389236546,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.12150696396308752,
+    "val_cer": 0.18335419274092615,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.11487916823180012,
+    "val_cer": 0.18163329161451816,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.10787739188628113,
+    "val_cer": 0.1821026282853567,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.10657979972401069,
+    "val_cer": 0.1785043804755945,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.10251440315400782,
+    "val_cer": 0.18241551939924905,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 21,
+    "train_loss": 0.09824901187690485,
+    "val_cer": 0.18351063829787234,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 22,
+    "train_loss": 0.09484141066077337,
+    "val_cer": 0.18069461827284106,
+    "learning_rate": 0.0001
+  },
+  {
+    "epoch": 23,
+    "train_loss": 0.09308077027993415,
+    "val_cer": 0.17975594493116395,
+    "learning_rate": 5e-05
+  },
+  {
+    "epoch": 24,
+    "train_loss": 0.08500942945554482,
+    "val_cer": 0.1766270337922403,
+    "learning_rate": 5e-05
+  },
+  {
+    "epoch": 25,
+    "train_loss": 0.08549601853412775,
+    "val_cer": 0.17928660826032541,
+    "learning_rate": 5e-05
+  },
+  {
+    "epoch": 26,
+    "train_loss": 0.08086382228862588,
+    "val_cer": 0.1750625782227785,
+    "learning_rate": 5e-05
+  },
+  {
+    "epoch": 27,
+    "train_loss": 0.07753544875341861,
+    "val_cer": 0.1774092615769712,
+    "learning_rate": 5e-05
+  },
+  {
+    "epoch": 28,
+    "train_loss": 0.07679099496917345,
+    "val_cer": 0.17772215269086358,
+    "learning_rate": 5e-05
+  },
+  {
+    "epoch": 29,
+    "train_loss": 0.07509401737160944,
+    "val_cer": 0.1786608260325407,
+    "learning_rate": 5e-05
+  },
+  {
+    "epoch": 30,
+    "train_loss": 0.07508348397428717,
+    "val_cer": 0.17975594493116395,
+    "learning_rate": 2.5e-05
+  },
+  {
+    "epoch": 31,
+    "train_loss": 0.06994851706410522,
+    "val_cer": 0.17881727158948685,
+    "learning_rate": 2.5e-05
+  },
+  {
+    "epoch": 32,
+    "train_loss": 0.06757032961598528,
+    "val_cer": 0.17725281602002504,
+    "learning_rate": 2.5e-05
+  },
+  {
+    "epoch": 33,
+    "train_loss": 0.06953363845921794,
+    "val_cer": 0.17709637046307886,
+    "learning_rate": 2.5e-05
+  },
+  {
+    "epoch": 34,
+    "train_loss": 0.0660469197987843,
+    "val_cer": 0.17787859824780977,
+    "learning_rate": 1.25e-05
+  },
+  {
+    "epoch": 35,
+    "train_loss": 0.06874151695612354,
+    "val_cer": 0.1766270337922403,
+    "learning_rate": 1.25e-05
+  }
+]

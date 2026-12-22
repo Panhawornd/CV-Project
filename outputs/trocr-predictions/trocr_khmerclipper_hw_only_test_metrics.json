@@ -1,0 +1,128 @@
+{
+  "split": "test",
+  "normalization": "Unicode NFC; code-point CER",
+  "results": [
+    {
+      "model": "Netra-OCR baseline",
+      "decoder": "Netra default",
+      "metrics": {
+        "lines": 217,
+        "edit_distance": 3663,
+        "reference_codepoints": 7193,
+        "word_edit_distance": 809,
+        "reference_words": 519,
+        "exact_lines": 3,
+        "cer": 0.5092450994021965,
+        "wer": 1.558766859344894,
+        "exact_line_accuracy": 0.013824884792626729,
+        "by_script": {
+          "khmer": {
+            "lines": 215,
+            "edit_distance": 3619,
+            "reference_codepoints": 7123,
+            "word_edit_distance": 792,
+            "reference_words": 512,
+            "exact_lines": 3,
+            "cer": 0.508072441387056,
+            "wer": 1.546875,
+            "exact_line_accuracy": 0.013953488372093023
+          },
+          "latin": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "mixed": {
+            "lines": 2,
+            "edit_distance": 44,
+            "reference_codepoints": 70,
+            "word_edit_distance": 17,
+            "reference_words": 7,
+            "exact_lines": 0,
+            "cer": 0.6285714285714286,
+            "wer": 2.4285714285714284,
+            "exact_line_accuracy": 0.0
+          },
+          "other": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          }
+        }
+      }
+    },
+    {
+      "model": "TrOCR KhmerClipper fine-tuned",
+      "decoder": "beam search (width 4)",
+      "metrics": {
+        "lines": 217,
+        "edit_distance": 700,
+        "reference_codepoints": 7193,
+        "word_edit_distance": 305,
+        "reference_words": 519,
+        "exact_lines": 61,
+        "cer": 0.09731683581259558,
+        "wer": 0.5876685934489403,
+        "exact_line_accuracy": 0.28110599078341014,
+        "by_script": {
+          "khmer": {
+            "lines": 215,
+            "edit_distance": 697,
+            "reference_codepoints": 7123,
+            "word_edit_distance": 303,
+            "reference_words": 512,
+            "exact_lines": 60,
+            "cer": 0.09785202863961814,
+            "wer": 0.591796875,
+            "exact_line_accuracy": 0.27906976744186046
+          },
+          "latin": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          },
+          "mixed": {
+            "lines": 2,
+            "edit_distance": 3,
+            "reference_codepoints": 70,
+            "word_edit_distance": 2,
+            "reference_words": 7,
+            "exact_lines": 1,
+            "cer": 0.04285714285714286,
+            "wer": 0.2857142857142857,
+            "exact_line_accuracy": 0.5
+          },
+          "other": {
+            "lines": 0,
+            "edit_distance": 0,
+            "reference_codepoints": 0,
+            "word_edit_distance": 0,
+            "reference_words": 0,
+            "exact_lines": 0,
+            "cer": null,
+            "wer": null,
+            "exact_line_accuracy": null
+          }
+        }
+      }
+    }
+  ]
+}
