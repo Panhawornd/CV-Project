@@ -24,6 +24,11 @@ Project/
 |   |-- trocr_finetune.ipynb           TrOCR fine-tuning
 |   |-- Chakkhu_Khmer_OCR.ipynb        Chakkhu-style CTC experiment
 |   `-- evaluation.ipynb               Combined evaluation and CER charts
+|-- interface/
+|   |-- app.py                         Local TrOCR image-recognition interface
+|   |-- ocr_interface/                 UI, theme, model runtime, recognition
+|   |-- requirements.txt               Interface dependencies
+|   `-- README.md                      Interface setup and launch
 |-- src/khmer_ocr/                     Shared metric functions
 |-- outputs/
 |   |-- cnn-checkpoint/                CNN checkpoints
@@ -66,6 +71,10 @@ $python312 = "$env:LOCALAPPDATA/Programs/Python/Python312/python.exe"
 6. Run [combined evaluation](notebooks/evaluation.ipynb) after prediction CSVs are available. It calculates metrics and writes separate baseline, fine-tuned, validation/test, and script-category CER charts.
 
 For CNN and CRNN, validation CER selects checkpoints. Their final comparison predictions use CTC prefix beam search with width 10 and top 20. TrOCR uses prefix beam search with width 4. Test scores are reported after model and decoder choices are fixed.
+
+## Local OCR interface
+
+The Python interface uses Gradio Blocks for image upload, transcription, and a compact VS Code-style workspace. It loads the fine-tuned KhmerClipper checkpoint from `outputs/` and processes uploaded images locally. Run the setup and launch commands in [interface/README.md](interface/README.md). The checkpoint is not included in Git; place it in one of the listed local checkpoint folders.
 
 ## CER results
 

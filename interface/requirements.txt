@@ -1,0 +1,2 @@
+gradio>=6.34,<7.0
+huggingface-hub>=2.4,<3.0
